@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECargo Group — Global Freight & Logistics Solutions</title>
+  <meta name="description" content="Air, Sea and Land Freight Services with reliable execution and flexible routing across international markets." />
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1c31;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #eef4ff;
+      --muted: #b8c6dd;
+      --accent: #7dc6ff;
+      --accent-2: #58f0d1;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(0,0,0,0.35);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(125,198,255,0.15), transparent 26%),
+        radial-gradient(circle at 90% 10%, rgba(88,240,209,0.12), transparent 22%),
+        linear-gradient(180deg, #091425 0%, #07111f 42%, #08101c 100%);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-title {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.02;
+      margin: 18px 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .section-title .accent {
+      background: linear-gradient(135deg, var(--white), var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 31, 0.58);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(125,198,255,0.22), rgba(88,240,209,0.18));
+      border: 1px solid rgba(255,255,255,0.14);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-weight: 600;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8ee8ff 55%, var(--accent-2));
+      color: #021120;
+      box-shadow: 0 16px 38px rgba(90, 188, 255, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px rgba(90, 188, 255, 0.34);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 84px 0 68px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 78px);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      margin: 0 0 20px;
+      max-width: 760px;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, #ffffff 8%, #93d7ff 45%, #7affdd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .orb {
+      position: absolute;
+      inset: auto;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: 0.65;
+    }
+
+    .orb.one {
+      width: 260px;
+      height: 260px;
+      right: 10%;
+      top: 5%;
+      background: rgba(125,198,255,0.2);
+    }
+
+    .orb.two {
+      width: 220px;
+      height: 220px;
+      left: 0;
+      bottom: 2%;
+      background: rgba(88,240,209,0.16);
+    }
+
+    .hero-card {
+      position: absolute;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .hero-main-card {
+      width: min(100%, 520px);
+      right: 0;
+      top: 0;
+      padding: 24px;
+    }
+
+    .world {
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,255,255,0.95), rgba(163, 217, 255, 0.35) 26%, rgba(8, 19, 35, 0.95) 60%),
+        linear-gradient(180deg, rgba(125,198,255,0.18), rgba(10,20,34,0.1));
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      isolation: isolate;
+    }
+
+    .world::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 999px 999px 34px 34px / 70% 70% 24px 24px;
+      background:
+        radial-gradient(circle at 50% 58%, rgba(56, 135, 255, 0.3), transparent 24%),
+        radial-gradient(circle at 48% 58%, rgba(255,255,255,0.8), rgba(123,178,255,0.18) 35%, rgba(2,8,18,0.92) 66%);
+      clip-path: ellipse(38% 44% at 50% 52%);
+      z-index: -1;
+      box-shadow: inset 0 -40px 70px rgba(5,8,16,0.42);
+    }
+
+    .world::after {
+      content: "✈";
+      position: absolute;
+      top: 26px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 22px;
+    }
+
+    .world-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .world-copy strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1.1;
+      max-width: 260px;
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+
+    .world-copy span {
+      display: block;
+      color: var(--muted);
+      max-width: 280px;
+      font-size: 14px;
+    }
+
+    .floating-stat {
+      width: 250px;
+      left: 0;
+      bottom: 28px;
+      padding: 18px 18px 20px;
+    }
+
+    .floating-stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .floating-stat .value {
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 700;
+      margin: 10px 0 8px;
+      letter-spacing: -0.04em;
+    }
+
+    .floating-stat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid,
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 17px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .feature-item:first-child { border-top: 0; padding-top: 0; }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(125,198,255,0.18), rgba(88,240,209,0.12));
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 18px;
+    }
+
+    .feature-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+
+    .feature-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .services-grid,
+    .why-grid,
+    .contacts-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 34px;
+    }
+
+    .service-card,
+    .why-card,
+    .contact-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 24px;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover,
+    .why-card:hover,
+    .contact-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(125,198,255,0.28);
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .service-no {
+      color: rgba(255,255,255,0.26);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .service-card h3,
+    .why-card h3,
+    .contact-card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .service-card p,
+    .why-card p,
+    .contact-card p,
+    .contact-card a {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .why-grid {
+      margin-top: 34px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .why-card .icon { margin-bottom: 18px; }
+
+    .cta-card {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      min-height: 100%;
+    }
+
+    .cta-card::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125,198,255,0.18), transparent 70%);
+    }
+
+    .cta-card h3 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+      max-width: 520px;
+    }
+
+    .cta-card p {
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 600px;
+      font-size: 17px;
+    }
+
+    .contacts-grid {
+      margin-top: 34px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .contact-card .label {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+    }
+
+    .contact-card a {
+      color: var(--white);
+      word-break: break-word;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .about-grid,
+      .cta-grid,
+      .services-grid,
+      .why-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+
+      .hero-grid,
+      .about-grid,
+      .cta-grid,
+      .services-grid,
+      .why-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 500px;
+      }
+
+      .hero-main-card,
+      .floating-stat {
+        position: relative;
+        width: 100%;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        top: auto;
+      }
+
+      .hero-visual {
+        display: grid;
+        gap: 18px;
+      }
+
+      .section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="ECargo Group home">
+        <span class="brand-mark">✈</span>
+        <span>ECargo Group</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#advantages">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-secondary" href="#contact">Contact Us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Global Freight & Logistics Solutions</div>
+          <h1>
+            Moving cargo with <span class="gradient">reliable execution</span> and flexible international routing.
+          </h1>
+          <p>
+            ECargo Group is a Dubai-based logistics partner for traders, importers and industrial cargo. We deliver air, sea and land freight solutions with clear communication at every stage.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Get a logistics solution</a>
+            <a class="btn btn-secondary" href="#services">View services</a>
+          </div>
+          <div class="hero-points">
+            <div class="mini-card">
+              <strong>Air, Sea & Land</strong>
+              <span>Flexible freight options for standard, urgent and project cargo.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Operational Control</strong>
+              <span>Execution-focused coordination from pickup to final delivery.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Clear Communication</strong>
+              <span>Fast updates, practical routing and actionable shipment options.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+
+          <div class="hero-card hero-main-card">
+            <div class="world">
+              <div class="world-copy">
+                <strong>Global cargo logistics partner</strong>
+                <span>For traders, importers and industrial cargo across international markets.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card floating-stat">
+            <span class="label">Business promise</span>
+            <div class="value">24/7</div>
+            <p>Business support with secure transportation and quick problem analysis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="glass about-text">
+          <span class="badge">About ECargo Group</span>
+          <h2 class="section-title">Dubai-based logistics provider with a <span class="accent">hands-on approach</span>.</h2>
+          <p>
+            We support businesses in managing international cargo flows — from standard shipments to complex and time-sensitive deliveries.
+          </p>
+          <p>
+            Our focus is on operational execution, flexible routing and practical logistics solutions tailored to each client’s specific requirements.
+          </p>
+          <p>
+            With a strong partner network and real cargo-handling experience, we keep shipments moving with clarity, speed and accountability.
+          </p>
+        </div>
+
+        <div class="glass">
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="icon">⏱</div>
+              <div>
+                <strong>24/7 Business Support</strong>
+                <span>Responsive communication and fast coordination when timing matters most.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">🛡</div>
+              <div>
+                <strong>Secure Transportation</strong>
+                <span>Reliable cargo movement with close handling control and shipment visibility.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">⚙</div>
+              <div>
+                <strong>Quick Problem Analysis</strong>
+                <span>Practical assessment of route, urgency and cargo specifics to propose the best option.</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">🌍</div>
+              <div>
+                <strong>Worldwide Business Coverage</strong>
+                <span>International execution supported by flexible routing across multiple markets.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="badge">Our Services</span>
+        <h2 class="section-title">Flexible logistics solutions based on <span class="accent">cargo type, urgency and destination</span>.</h2>
+        <p class="section-lead">
+          We structure transport solutions around timing, budget, cargo profile and operational constraints.
+        </p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <div class="icon">✈</div>
+              <div class="service-no">01</div>
+            </div>
+            <h3>Air Freight</h3>
+            <p>Fast and reliable air cargo solutions for time-sensitive and high-value shipments.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="icon">⚓</div>
+              <div class="service-no">02</div>
+            </div>
+            <h3>Sea Freight</h3>
+            <p>Cost-efficient ocean freight for containerized, bulk and project cargo.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="icon">🛩</div>
+              <div class="service-no">03</div>
+            </div>
+            <h3>Full Charter</h3>
+            <p>Dedicated aircraft charter solutions for urgent, oversized and specialized cargo with full operational control.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <div class="icon">🚚</div>
+              <div class="service-no">04</div>
+            </div>
+            <h3>Land / Road Freight</h3>
+            <p>Flexible land transportation across GCC and international routes, ensuring reliable and timely delivery.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="advantages">
+      <div class="container">
+        <span class="badge">Why ECargo Group</span>
+        <h2 class="section-title">Get a logistics solution <span class="accent">within hours</span>.</h2>
+        <p class="section-lead">
+          Send us your request — we quickly analyze it and return clear, actionable options.
+        </p>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="icon">⚡</div>
+            <h3>Fast Response</h3>
+            <p>We quickly analyze your request and provide clear logistics options aligned with your priorities.</p>
+          </article>
+
+          <article class="why-card">
+            <div class="icon">📦</div>
+            <h3>End-to-End Execution</h3>
+            <p>From pickup and documentation to final delivery, we manage the process with full responsibility.</p>
+          </article>
+
+          <article class="why-card">
+            <div class="icon">🧭</div>
+            <h3>Specialized Cargo Expertise</h3>
+            <p>Experience with time-sensitive shipments, DG cargo, automotive logistics and complex project cargo.</p>
+          </article>
+
+          <article class="why-card">
+            <div class="icon">📑</div>
+            <h3>Documentation & Compliance</h3>
+            <p>Support with customs clearance, DG documentation and regulatory requirements across jurisdictions.</p>
+          </article>
+
+          <article class="why-card">
+            <div class="icon">🔀</div>
+            <h3>Flexible Routing & Pricing</h3>
+            <p>Routes, carriers and solutions adapted to your priorities — speed, cost or reliability.</p>
+          </article>
+
+          <article class="why-card">
+            <div class="icon">📍</div>
+            <h3>Reliable Delivery Control</h3>
+            <p>Continuous monitoring and coordination help minimize delays and improve timeline predictability.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta-grid">
+        <div class="glass cta-card">
+          <span class="badge">Request a Quote</span>
+          <h3>Need a freight solution for standard, urgent or specialized cargo?</h3>
+          <p>
+            Tell us your shipment details and we’ll propose a practical route with the right balance of speed, cost and operational control.
+          </p>
+          <a class="btn btn-primary" href="#contact">Contact ECargo Group</a>
+        </div>
+        <div class="glass cta-card">
+          <span class="badge">What We Handle</span>
+          <h3>International cargo flows with execution you can rely on.</h3>
+          <p>
+            We work with traders, importers and industrial clients that need responsive communication, flexible routing and delivery oversight.
+          </p>
+          <a class="btn btn-secondary" href="#services">Explore service scope</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <span class="badge">Contact Us</span>
+        <h2 class="section-title">Let’s move your cargo <span class="accent">with confidence</span>.</h2>
+        <p class="section-lead">Reach out for routing options, shipment support and freight coordination.</p>
+
+        <div class="contacts-grid">
+          <article class="contact-card">
+            <span class="label">Phone</span>
+            <h3><a href="tel:+97143260005">+971 4 3260005</a></h3>
+            <p>Main office contact</p>
+          </article>
+
+          <article class="contact-card">
+            <span class="label">Mobile</span>
+            <h3><a href="tel:+971547092787">+971 54 7092787</a></h3>
+            <p>Direct business line</p>
+          </article>
+
+          <article class="contact-card">
+            <span class="label">Email</span>
+            <h3><a href="mailto:office@logilink.ae">office@logilink.ae</a></h3>
+            <p>Send shipment requests and inquiries</p>
+          </article>
+
+          <article class="contact-card">
+            <span class="label">Address</span>
+            <h3>Dubai South Free Zone</h3>
+            <p>Premises No.1, Building Name: Plot DLC-FB-94, Dubai South Free Zone, Dubai, United Arab Emirates</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© ECargo Group. Global Freight & Logistics Solutions.</div>
+      <div>Air • Sea • Full Charter • Land/Road Freight</div>
+    </div>
+  </footer>
+</body>
+</html>
